@@ -1,5 +1,5 @@
 on: push
-name: Deploy website e2ktest3 on push
+name: Deploy website e2-klabs.com on push
 jobs:
   web-deploy:
     runs-on: self-hosted
