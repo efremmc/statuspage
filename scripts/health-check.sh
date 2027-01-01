@@ -12,7 +12,8 @@
 # /kunden/
 BASE_DIR="/kunden/homepages/37/d1003987012/htdocs/public_html/e2ktest3"
 LOG_FILE="$BASE_DIR/logs/cron.log"
-LOG_DIR="$BASE_DIR/logs"
+# old LOG_DIR pointed to /logs and points to /mylgs
+LOG_DIR="$BASE_DIR/mylgs"
 MSCRIPTS_DIR="$BASE_DIR/scripts"
 # MSCRIPTS_DIR = "/kunden/homepages/37/d1003987012/htdocs/public_html/e2ktest3/scripts"
 
