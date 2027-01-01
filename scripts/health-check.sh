@@ -6,6 +6,8 @@
 # $CFG->wwwroot   = 'https://e2ktest3.com';
 # $CFG->dataroot  = '/homepages/37/d1003987012/htdocs/public_html/e2ktest3/moodledata';
 # $CFG->admin     = 'admin';
+# 2026-12-31 Change logs to ./mylgs ; changed LOG_DIR variable to point to mylgs
+# 2026-12-31 Change keep log entries echo to use the new naming convention with name.dat 
 
 # 1. Define your full IONOS home path (find yours by running 'pwd' in SSH)
 # home dirwectory for e2ktest3 webroot directory
@@ -81,9 +83,9 @@ do
   dateTime=$(date +'%Y-%m-%d %H:%M')
   if [[ $commit == true ]]
   then
-    echo $dateTime, $result >> "$LOG_DIR/${key}_report.log"
+    echo $dateTime, $result >> "$LOG_DIR/${key}_report.dat"
     # By default we keep 2000 last log entries.  Feel free to modify this to meet your needs.
-    echo "$(tail -2000 $LOG_DIR/${key}_report.log)" > "$LOG_DIR/${key}_report.log"
+    echo "$(tail -2000 $LOG_DIR/${key}_report.dat)" > "$LOG_DIR/${key}_report.dat"
   else
     echo "    $dateTime, $result"
   fi
