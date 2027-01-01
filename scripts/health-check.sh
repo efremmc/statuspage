@@ -3,11 +3,13 @@
 # without committing. This avoids generating several commits that would make
 # later upstream merges messy for anyone who forked us.
 #
-# $CFG->wwwroot   = 'https://e2ktest3.com';
-# $CFG->dataroot  = '/homepages/37/d1003987012/htdocs/public_html/e2ktest3/moodledata';
-# $CFG->admin     = 'admin';
+
+# 2026-12-30 Added variables BASE_DIR, LOG_FILE, LOG_DIR. MSCRIPTS (not being used)
+#   to hold values for paths.  
 # 2026-12-31 Change logs to ./mylgs ; changed LOG_DIR variable to point to mylgs
+# 2026-12-31  IONOS hosting protect .log files so had to use a different extension name. 
 # 2026-12-31 Change keep log entries echo to use the new naming convention with name.dat 
+# 2026-12-31 Tested previous day using SSH and ran ./health_chech.sh manually
 
 # 1. Define your full IONOS home path (find yours by running 'pwd' in SSH)
 # home dirwectory for e2ktest3 webroot directory
@@ -20,18 +22,9 @@ MSCRIPTS_DIR="$BASE_DIR/scripts"
 # MSCRIPTS_DIR = "/kunden/homepages/37/d1003987012/htdocs/public_html/e2ktest3/scripts"
 
 
-
-# 2. Log the start time
+# Log the start time
 echo "----------------------------------------" >> "$LOG_FILE"
 echo "Cron started at: $(date)" >> "$LOG_FILE"
-
-# 3. Your actual task goes here (Example: running a PHP script or backing up a folder)
-# /usr/bin/php8.2-cli "$BASE_DIR/your_website/task.php" >> "$LOG_FILE" 2>&1
-
-# 4. Log completion
-# echo "Cron finished at: $(date)" >> "$LOG_FILE"
-
-
 
 commit=true
 origin=$(git remote get-url origin)
@@ -57,8 +50,9 @@ echo "***********************"
 echo "Starting health checks with ${#KEYSARRAY[@]} configs:"
 
 # Log directory already created in the webroot structure $LOG_DIR variable
-#
-# mkdir -p logs
+# This can be added back
+# mkdir -p logs   <- not to use
+# mkdir -p mylgs  
 #
 
 for (( index=0; index < ${#KEYSARRAY[@]}; index++))
@@ -95,8 +89,8 @@ done
 #if [[ $commit == true ]]
 #then
   # Let's make Vijaye the most productive person on GitHub.
-#  git config --global user.name 'Vijaye Raji'
-#  git config --global user.email 'vijaye@statsig.com'
+#  git config --global user.name 'your name'
+#  git config --global user.email 'your email address'
 #  git add -A --force logs/
 #  git commit -am '[Automated] Update Health Check Logs'
 #  git push
