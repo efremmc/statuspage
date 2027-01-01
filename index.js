@@ -1,7 +1,7 @@
 const maxDays = 30;
 
 async function genReportLog(container, key, url) {
-  const response = await fetch("logs/" + key + "_report.log");
+  const response = await fetch("mylgs/" + key + "_report.dat");
   let statusLines = "";
   if (response.ok) {
     statusLines = await response.text();
